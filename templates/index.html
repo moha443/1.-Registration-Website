@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration | تسجيل البيانات</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="form-card">
+
+            <div class="logo">REGISTER</div>
+
+            <h1>من فضلك سجل بياناتك</h1>
+
+            <p class="subtitle">
+                أدخل بياناتك بشكل صحيح لإتمام عملية التسجيل
+            </p>
+
+            <!-- رسائل النجاح أو الخطأ -->
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- نموذج التسجيل -->
+            <form method="POST" action="{{ url_for('register') }}">
+
+                <!-- الاسم بالكامل -->
+                <label for="full_name">الاسم بالكامل</label>
+
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    placeholder="اكتب اسمك بالكامل"
+                    required
+                >
+
+                <!-- البريد الإلكتروني -->
+                <label for="email">البريد الإلكتروني</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@gmail.com"
+                    required
+                >
+
+                <!-- رقم الهاتف -->
+                <label for="phone">رقم الموبايل</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="01xxxxxxxxx"
+                    required
+                >
+
+                <!-- السن -->
+                <label for="age">السن</label>
+
+                <input
+                    type="number"
+                    id="age"
+                    name="age"
+                    placeholder="أدخل عمرك"
+                    min="1"
+                    max="120"
+                    required
+                >
+
+                <!-- المؤهل الدراسي -->
+                <label for="qualification">المؤهل الدراسي</label>
+
+                <select
+                    id="qualification"
+                    name="qualification"
+                    required
+                >
+
+                    <option value="">اختر المؤهل الدراسي</option>
+
+                    <option value="طالب">طالب</option>
+
+                    <option value="ثانوية عامة">ثانوية عامة</option>
+
+                    <option value="دبلوم">دبلوم</option>
+
+                    <option value="بكالوريوس">بكالوريوس</option>
+
+                    <option value="ماجستير">ماجستير</option>
+
+                    <option value="دكتوراه">دكتوراه</option>
+
+                    <option value="أخرى">أخرى</option>
+
+                </select>
+
+                <!-- زر التسجيل -->
+                <button type="submit">
+                    تسجيل البيانات
+                </button>
+
+            </form>
+
+            <p class="footer">
+                Your information matters to us.
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
